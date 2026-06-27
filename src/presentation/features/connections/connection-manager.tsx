@@ -50,11 +50,6 @@ function pickServer(detected: TAutoDetectResult): TCliServer | null {
   );
 }
 
-function shortHash(value: string): string {
-  if (value.length <= 14) return value;
-  return `${value.slice(0, 6)}…${value.slice(-4)}`;
-}
-
 export function ConnectionManager() {
   const { connections, save, removeConnection, setActive } = useConnections();
   const [detected, setDetected] = useState<TAutoDetectResult | null>(null);
@@ -232,8 +227,8 @@ export function ConnectionManager() {
                         <span className="block truncate font-mono text-sm font-medium">
                           {item.name}
                         </span>
-                        <span className="block truncate font-mono text-2xs text-muted-foreground">
-                          {shortHash(item.identity)}
+                        <span className="block truncate text-2xs text-muted-foreground">
+                          SpacetimeDB database
                         </span>
                       </span>
                       <ArrowRight className="h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
