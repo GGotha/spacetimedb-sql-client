@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-server
+.DS_Store
+*.log
+.env
+.env.local
+coverage
+.vite
+bun.lockb
+
+.playwright-mcp
+
+# local tooling (not part of the public project)
+.claude
+CLAUDE.md
+scripts/smoke.ts
