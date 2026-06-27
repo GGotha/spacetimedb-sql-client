@@ -1,0 +1,19 @@
+[
+  {
+    "schema": {
+      "elements": [
+        { "name": { "some": "player_name" }, "algebraic_type": { "String": [] } },
+        { "name": { "some": "score" }, "algebraic_type": { "U32": [] } },
+        { "name": { "some": "is_connected" }, "algebraic_type": { "Bool": [] } },
+        { "name": { "some": "joined_at" }, "algebraic_type": { "U64": [] } }
+      ]
+    },
+    "rows": [
+      ["nsagnteihzn8dnewl5u1", 0, false, 0],
+      ["d5aljgdj88btb9i8f9wlcg", 0, false, 0],
+      ["n540q41v7l1ctxlx2cfxr", 0, false, 0]
+    ],
+    "total_duration_micros": 5216,
+    "stats": { "rows_inserted": 0, "rows_deleted": 0, "rows_updated": 0 }
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "typespace": {
+    "types": [
+      {
+        "Product": {
+          "elements": [
+            { "name": { "some": "id" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "card_type" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "position_x" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "position_y" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "state" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "flipped_by" }, "algebraic_type": { "String": [] } }
+          ]
+        }
+      },
+      {
+        "Product": {
+          "elements": [
+            { "name": { "some": "player_name" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "score" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "is_connected" }, "algebraic_type": { "Bool": [] } },
+            { "name": { "some": "joined_at" }, "algebraic_type": { "U64": [] } }
+          ]
+        }
+      },
+      {
+        "Product": {
+          "elements": [
+            { "name": { "some": "id" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "current_player" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "game_status" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "winner" }, "algebraic_type": { "String": [] } },
+            { "name": { "some": "lives" }, "algebraic_type": { "U32": [] } },
+            { "name": { "some": "cards_left" }, "algebraic_type": { "U32": [] } }
+          ]
+        }
+      },
+      {
+        "Product": {
+          "elements": [{ "name": { "some": "name" }, "algebraic_type": { "String": [] } }]
+        }
+      }
+    ]
+  },
+  "tables": [
+    {
+      "name": "game_card",
+      "product_type_ref": 0,
+      "primary_key": [],
+      "indexes": [],
+      "constraints": [],
+      "sequences": [],
+      "schedule": { "none": [] },
+      "table_type": { "User": [] },
+      "table_access": { "Private": [] }
+    },
+    {
+      "name": "game_session",
+      "product_type_ref": 1,
+      "primary_key": [],
+      "indexes": [],
+      "constraints": [],
+      "sequences": [],
+      "schedule": { "none": [] },
+      "table_type": { "User": [] },
+      "table_access": { "Private": [] }
+    },
+    {
+      "name": "game_state",
+      "product_type_ref": 2,
+      "primary_key": [],
+      "indexes": [],
+      "constraints": [],
+      "sequences": [],
+      "schedule": { "none": [] },
+      "table_type": { "User": [] },
+      "table_access": { "Private": [] }
+    },
+    {
+      "name": "person",
+      "product_type_ref": 3,
+      "primary_key": [],
+      "indexes": [],
+      "constraints": [],
+      "sequences": [],
+      "schedule": { "none": [] },
+      "table_type": { "User": [] },
+      "table_access": { "Private": [] }
+    }
+  ],
+  "reducers": [
+    {
+      "name": "add",
+      "params": {
+        "elements": [{ "name": { "some": "name" }, "algebraic_type": { "String": [] } }]
+      },
+      "lifecycle": { "none": [] }
+    },
+    {
+      "name": "flip_card",
+      "params": {
+        "elements": [
+          { "name": { "some": "player_name" }, "algebraic_type": { "String": [] } },
+          { "name": { "some": "card_id" }, "algebraic_type": { "U32": [] } }
+        ]
+      },
+      "lifecycle": { "none": [] }
+    },
+    {
+      "name": "identity_connected",
+      "params": { "elements": [] },
+      "lifecycle": { "some": { "OnConnect": [] } }
+    },
+    {
+      "name": "identity_disconnected",
+      "params": { "elements": [] },
+      "lifecycle": { "some": { "OnDisconnect": [] } }
+    },
+    { "name": "init", "params": { "elements": [] }, "lifecycle": { "some": { "Init": [] } } },
+    { "name": "init_game", "params": { "elements": [] }, "lifecycle": { "none": [] } },
+    {
+      "name": "join_game_session",
+      "params": {
+        "elements": [{ "name": { "some": "player_name" }, "algebraic_type": { "String": [] } }]
+      },
+      "lifecycle": { "none": [] }
+    },
+    {
+      "name": "leave_game_session",
+      "params": {
+        "elements": [{ "name": { "some": "player_name" }, "algebraic_type": { "String": [] } }]
+      },
+      "lifecycle": { "none": [] }
+    },
+    { "name": "next_player_turn", "params": { "elements": [] }, "lifecycle": { "none": [] } },
+    {
+      "name": "remove",
+      "params": {
+        "elements": [{ "name": { "some": "name" }, "algebraic_type": { "String": [] } }]
+      },
+      "lifecycle": { "none": [] }
+    },
+    { "name": "reset_game", "params": { "elements": [] }, "lifecycle": { "none": [] } },
+    { "name": "say_ester", "params": { "elements": [] }, "lifecycle": { "none": [] } },
+    { "name": "say_hello", "params": { "elements": [] }, "lifecycle": { "none": [] } }
+  ],
+  "types": [
+    { "name": { "scope": [], "name": "GameCard" }, "ty": 0, "custom_ordering": true },
+    { "name": { "scope": [], "name": "GameSession" }, "ty": 1, "custom_ordering": true },
+    { "name": { "scope": [], "name": "GameState" }, "ty": 2, "custom_ordering": true },
+    { "name": { "scope": [], "name": "Person" }, "ty": 3, "custom_ordering": true }
+  ],
+  "misc_exports": [],
+  "row_level_security": []
+}
