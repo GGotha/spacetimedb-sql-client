@@ -73,8 +73,8 @@ database over the HTTP API and reads the schema at runtime, so **no code generat
 ### Install & run
 
 ```bash
-git clone https://github.com/GGotha/spacetime-sql-client.git
-cd spacetime-sql-client
+git clone https://github.com/GGotha/spacetimedb-sql-client.git
+cd spacetimedb-sql-client
 bun install
 bun dev
 ```
